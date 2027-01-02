@@ -63,10 +63,9 @@ func toTagListItem(tag catalog.Tag) tagListItem {
 func newSkillTagListCommand(options *rootOptions) *cobra.Command {
 	var lf listFlags
 	command := &cobra.Command{
-		Use:     "list",
-		Aliases: []string{"ls"},
-		Short:   "List configured skill tags and their member counts",
-		Args:    noArgs(),
+		Use:   "list",
+		Short: "List configured skill tags and their member counts",
+		Args:  noArgs(),
 		RunE: func(command *cobra.Command, _ []string) error {
 			runtime, err := loadCatalogRuntime(options)
 			if err != nil {

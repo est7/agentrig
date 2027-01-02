@@ -214,7 +214,7 @@ func findCommandByQuery(root *cobra.Command, args []string) (*cobra.Command, boo
 	for _, tok := range tokens {
 		var next *cobra.Command
 		for _, child := range visibleSubcommands(cur) {
-			if child.Name() == tok {
+			if child.Name() == tok || child.HasAlias(tok) {
 				next = child
 				break
 			}

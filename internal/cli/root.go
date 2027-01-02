@@ -156,6 +156,7 @@ func newRootCommandWithOptions(version string) (*cobra.Command, *rootOptions) {
 	command.AddCommand(newTUICommand(options))
 	command.AddCommand(newSchemaCommand(options, version))
 	command.AddCommand(newVersionCommand(options, version))
+	aliasListCommands(command)
 	localizeCommandTree(command, translator)
 
 	defaultHelp := command.HelpFunc()
@@ -1102,10 +1103,10 @@ func userResourceDescriptorForCommand(name string) (userresource.Descriptor, boo
 func localizedUsageTemplate(translator i18n.Translator) string {
 	return translator.Text(i18n.UsageHeading) + `:{{if .Runnable}}
   {{.UseLine}}{{end}}{{if .HasAvailableSubCommands}}
-  {{.CommandPath}} [command]{{end}}{{if gt (len .Aliases) 0}}
+  {{.CommandPath}} [command]{{end}}{{with helpAliases .}}
 
 ` + translator.Text(i18n.AliasesHeading) + `:
-  {{.NameAndAliases}}{{end}}{{if .HasExample}}
+  {{$.Name}}, {{.}}{{end}}{{if .HasExample}}
 
 ` + translator.Text(i18n.ExamplesHeading) + `:
 {{.Example}}{{end}}{{if .HasAvailableSubCommands}}{{$cmds := .Commands}}{{if eq (len .Groups) 0}}
